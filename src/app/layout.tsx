@@ -14,7 +14,7 @@ const questrial = Questrial({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.karica.it"),
+  metadataBase: new URL("https://karica.ai"),
   // Each page declares its own address as the official one (resolved
   // against metadataBase and the route path).
   alternates: { canonical: "./" },
@@ -65,9 +65,9 @@ const organizationSchema = {
   "@type": "Organization",
   name: "Karica",
   legalName: "Karica S.r.l.",
-  url: "https://www.karica.it",
-  logo: "https://www.karica.it/graphics/Karica_Logo_Felice.png",
-  image: "https://www.karica.it/og-karica.png",
+  url: "https://karica.ai",
+  logo: "https://karica.ai/graphics/Karica_Logo_Felice.png",
+  image: "https://karica.ai/og-karica.png",
   description:
     "Piattaforma digitale per la transizione energetica: diagnosi, interventi di efficienza, finanziamenti green e Comunità Energetiche Rinnovabili in un unico ecosistema.",
   foundingDate: "2025",
@@ -99,7 +99,7 @@ const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "Karica",
-  url: "https://www.karica.it",
+  url: "https://karica.ai",
   inLanguage: "it-IT",
   publisher: { "@type": "Organization", name: "Karica" },
 };

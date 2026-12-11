@@ -27,7 +27,7 @@ function confirmationEmail(name: string, source: string) {
   <div style="max-width: 480px; margin: 0 auto; padding: 40px 20px;">
     <div style="background-color: #ffffff; border-radius: 8px; padding: 40px 32px;">
 
-      <img src="https://karica.it/graphics/Karica_Scritta_BLU.png" alt="Karica" height="28" style="display: block; margin-bottom: 32px;" />
+      <img src="https://karica.ai/graphics/Karica_Scritta_BLU.png" alt="Karica" height="28" style="display: block; margin-bottom: 32px;" />
 
       <p style="color: #333; font-size: 15px; line-height: 1.7; margin: 0 0 16px;">
         ${greeting}
