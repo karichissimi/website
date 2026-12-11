@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const BASE = "https://www.karica.it";
+const BASE = "https://karica.ai";
 
 // Lista esplicita delle sole pagine pubbliche.
 // Le rotte noindex (/investiora, /investordeck, /detrazione, /whoweare, /press) NON vanno in sitemap.

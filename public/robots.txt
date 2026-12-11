@@ -9,4 +9,4 @@ Allow: /
 # API
 Disallow: /api/
 
-Sitemap: https://www.karica.it/sitemap.xml
+Sitemap: https://karica.ai/sitemap.xml
