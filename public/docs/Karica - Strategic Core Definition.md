@@ -546,7 +546,7 @@ Startup innovativa iscritta alla sezione speciale del Registro delle Imprese ai 
 - **Sede legale:** Via Vallarsa 11, 20139 Milano (MI)
 - **P.IVA / C.F.:** 14470800963
 - **Oggetto sociale:** sviluppo e gestione di piattaforme digitali per la transizione energetica
-- **Sito web:** [karica.it](https://karica.it/)
+- **Sito web:** [karica.ai](https://www.karica.ai/)
 
 ## Contratti formalizzati
 
