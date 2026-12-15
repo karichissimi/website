@@ -99,9 +99,11 @@ function Striscia() {
   );
   return (
     <div className="st-striscia">
-      <div className="st-striscia-nastro">
-        {giro(false)}
-        {giro(true)}
+      <div className="st-striscia-fascia">
+        <div className="st-striscia-nastro">
+          {giro(false)}
+          {giro(true)}
+        </div>
       </div>
     </div>
   );

@@ -222,17 +222,23 @@ body:has(.sito) {
 /* ── Moving strip ── */
 .st-striscia {
   overflow: hidden;
-  padding-block: 1.5rem;
+  padding-block: max(1.5rem, 1.4vw);
+}
+
+/* The tilt sits on a box as wide as the screen, not on the ribbon: the ribbon
+   grows with the text and would swing out of view. */
+.st-striscia-fascia {
+  margin-inline: -1rem;
+  overflow: hidden;
+  background: var(--k-navy);
+  color: var(--k-crema);
+  padding-block: 1rem;
+  transform: rotate(-1.2deg);
 }
 
 .st-striscia-nastro {
   display: flex;
   width: max-content;
-  background: var(--k-navy);
-  color: var(--k-crema);
-  padding-block: 1rem;
-  transform: rotate(-1.2deg);
-  margin-left: -1rem;
 }
 
 .st-striscia-giro {
@@ -1078,7 +1084,7 @@ body:has(.sito) {
   }
 
   .st-striscia-nastro {
-    width: calc(100% + 2rem);
+    width: 100%;
   }
 
   .st-striscia-giro {
@@ -1095,8 +1101,8 @@ body:has(.sito) {
 }
 
 @keyframes st-scorre {
-  from { transform: rotate(-1.2deg) translateX(0); }
-  to { transform: rotate(-1.2deg) translateX(-50%); }
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
 @keyframes st-invita {
