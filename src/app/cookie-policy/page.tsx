@@ -163,7 +163,8 @@ export default function CookiePolicyPage() {
               <strong className="text-text-primary">Karica S.r.l.</strong> — Startup Innovativa<br />
               Sede legale: Via Vallarsa 11, 20141 Milano (MI)<br />
               P.IVA / C.F.: 14470800963<br />
-              E-mail: <a href="mailto:privacy@karica.it" className="text-cyan-accent hover:underline">privacy@karica.it</a>
+              E-mail: <a href="mailto:privacy@karica.it" className="text-cyan-accent hover:underline">privacy@karica.it</a><br />
+              PEC: <a href="mailto:karicasrl@pecdotcom.it" className="text-cyan-accent hover:underline">karicasrl@pecdotcom.it</a>
             </address>
           </section>
 
@@ -188,7 +189,7 @@ export default function CookiePolicyPage() {
               questa pagina per verificare eventuali aggiornamenti.
             </p>
             <p className="text-text-muted text-sm mt-6">
-              Ultimo aggiornamento: aprile 2026
+              Ultimo aggiornamento: dicembre 2026
             </p>
           </section>
         </article>

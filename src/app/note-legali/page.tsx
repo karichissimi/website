@@ -32,7 +32,7 @@ export default function NoteLegaliPage() {
               Iscritta al Registro delle Imprese di Milano<br />
               Iscritta alla sezione speciale delle Startup Innovative<br />
               E-mail: <a href="mailto:info@karica.it" className="text-cyan-accent hover:underline">info@karica.it</a><br />
-              PEC: <a href="mailto:karica@pec.it" className="text-cyan-accent hover:underline">karica@pec.it</a>
+              PEC: <a href="mailto:karicasrl@pecdotcom.it" className="text-cyan-accent hover:underline">karicasrl@pecdotcom.it</a>
             </address>
           </section>
 
@@ -168,10 +168,10 @@ export default function NoteLegaliPage() {
             </p>
             <ul>
               <li>E-mail: <a href="mailto:info@karica.it" className="text-cyan-accent hover:underline">info@karica.it</a></li>
-              <li>PEC: <a href="mailto:karica@pec.it" className="text-cyan-accent hover:underline">karica@pec.it</a></li>
+              <li>PEC: <a href="mailto:karicasrl@pecdotcom.it" className="text-cyan-accent hover:underline">karicasrl@pecdotcom.it</a></li>
             </ul>
             <p className="text-text-muted text-sm mt-6">
-              Ultimo aggiornamento: aprile 2026
+              Ultimo aggiornamento: dicembre 2026
             </p>
           </section>
         </article>
