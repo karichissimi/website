@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
-import Countdown from "@/components/sito/Countdown";
 import Home from "@/components/sito/Home";
 import "@/components/sito/colori.css";
 import "./sito.css";
@@ -36,7 +35,7 @@ export const metadata: Metadata = {
 export default function PreviewPage() {
   return (
     <div className={`sito ${poppins.variable}`} lang="it">
-      <Countdown />
+      {/* Countdown parked for now: see components/sito/Countdown.tsx */}
       <Home />
     </div>
   );
