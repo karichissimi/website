@@ -26,24 +26,24 @@ export const metadata: Metadata = {
     "Karica ti mostra quanto sprechi, cosa fare per risparmiare e ti guida passo passo. Diagnosi, interventi, finanziamenti e Comunità Energetiche in un unico ecosistema.",
   icons: {
     icon: [
-      { url: "/graphics/favicon/favicon.ico", sizes: "any" },
-      { url: "/graphics/favicon/favicon.svg", type: "image/svg+xml" },
-      { url: "/graphics/favicon/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+      { url: "/graphics/favicon/favicon.ico?v=2", sizes: "any" },
+      { url: "/graphics/favicon/favicon.svg?v=2", type: "image/svg+xml" },
+      { url: "/graphics/favicon/favicon-96x96.png?v=2", sizes: "96x96", type: "image/png" },
     ],
-    apple: "/graphics/favicon/apple-touch-icon.png",
+    apple: "/graphics/favicon/apple-touch-icon.png?v=2",
   },
   manifest: "/graphics/favicon/site.webmanifest",
   openGraph: {
     title: "Karica — Il tuo consulente energetico digitale",
     description:
-      "Incentivi, finanziamento ed esecuzione dei lavori in un unico percorso digitale, anche senza anticipo.",
+      "Ti dice cosa conviene fare in casa tua, poi ti aiuta a farlo. Lavori, incentivi e finanziamento: dal preventivo al cantiere, tutto in un'app.",
     type: "website",
     locale: "it_IT",
     siteName: "Karica",
     url: "./",
     images: [
       {
-        url: "/og-karica-ai.png",
+        url: "/og-karica-testata.png",
         width: 1200,
         height: 630,
         alt: "Karica — il tuo consulente energetico digitale",
@@ -54,8 +54,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Karica — Il tuo consulente energetico digitale",
     description:
-      "Incentivi, finanziamento ed esecuzione dei lavori in un unico percorso digitale, anche senza anticipo.",
-    images: ["/og-karica-ai.png"],
+      "Ti dice cosa conviene fare in casa tua, poi ti aiuta a farlo. Lavori, incentivi e finanziamento: dal preventivo al cantiere, tutto in un'app.",
+    images: ["/og-karica-testata.png"],
   },
 };
 
@@ -67,7 +67,7 @@ const organizationSchema = {
   legalName: "Karica S.r.l.",
   url: "https://www.karica.ai",
   logo: "https://www.karica.ai/graphics/Karica_Logo_Felice.png",
-  image: "https://www.karica.ai/og-karica-ai.png",
+  image: "https://www.karica.ai/og-karica-testata.png",
   description:
     "Piattaforma digitale per la transizione energetica: diagnosi, interventi di efficienza, finanziamenti green e Comunità Energetiche Rinnovabili in un unico ecosistema.",
   foundingDate: "2025",

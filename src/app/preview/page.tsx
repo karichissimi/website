@@ -13,12 +13,13 @@ const poppins = Poppins({
 
 const TITLE = "Karica — Il tuo consulente energetico digitale";
 const DESCRIPTION =
-  "Ti dice cosa conviene fare in casa tua, poi ti aiuta a farlo. Lavori, incentivi e rata in un solo contratto. Si entra solo su invito: richiedi il codice.";
+  "Ti dice cosa conviene fare in casa tua, poi ti aiuta a farlo. Lavori, incentivi e finanziamento: dal preventivo al cantiere, tutto in un'app.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  // Preview only: remove this line when the page becomes the home.
+  // Preview only: remove this line when the page becomes the home (the share
+  // address then becomes karica.ai by itself).
   robots: { index: false, follow: false },
   openGraph: {
     title: TITLE,
@@ -27,9 +28,9 @@ export const metadata: Metadata = {
     type: "website",
     locale: "it_IT",
     siteName: "Karica",
-    images: [{ url: "/og-karica-ai.png", width: 1200, height: 630, alt: "Karica" }],
+    images: [{ url: "/og-karica-testata.png", width: 1200, height: 630, alt: "Karica" }],
   },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/og-karica-ai.png"] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/og-karica-testata.png"] },
 };
 
 export default function PreviewPage() {

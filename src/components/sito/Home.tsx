@@ -14,18 +14,27 @@ import {
   IlloRata,
 } from "./Illustrazioni";
 import ModuloCodice from "./ModuloCodice";
-import { Cerchio, Cifra, Cuore, Freccia, Onde, Raggi } from "./Segni";
+import { Cerchio, Cifra, Cuore, Freccia, Raggi } from "./Segni";
 
 // Texts: option A of the client's document «scelte sezione per sezione»
-// (15 December 2026), copied word for word. No figures anywhere.
+// (15 December 2026), then the client's corrections of the same day. The only
+// figure allowed is the opening date.
 
-const STRISCIA = ["Luce, gas, pellet, GPL", "Incentivi", "Rata", "Partner certificati", "Persone vere, non un call center"];
+const STRISCIA = [
+  "Dal preventivo al cantiere, tutto in un'app",
+  "Basta una bolletta per iniziare",
+  "Alle pratiche pensiamo noi",
+  "Incentivi e finanziamento in app",
+  "Ogni consiglio parte da casa tua",
+  "Partner certificati",
+  "Persone vere, non un call center",
+];
 
 const CHIAVI = [
   {
     titolo: "I lavori",
     testo:
-      "Ti diciamo cosa conviene, guardando tutta la casa. I lavori li fanno partner certificati, noi coordiniamo e controlliamo.",
+      "Ti diciamo cosa conviene, guardando tutta la casa. I lavori li coordiniamo e li controlliamo noi.",
     illo: <IlloLavori />,
   },
   {
@@ -34,16 +43,21 @@ const CHIAVI = [
     illo: <IlloIncentivi />,
   },
   {
-    titolo: "La rata",
-    testo: "Quello che resta lo paghi a rate, direttamente in app.",
+    titolo: "Il finanziamento",
+    testo: 
+      "Puoi richiedere in app il finanziamento dei lavori, insieme a incentivi e cantiere. Tutto chiavi in mano.",
     illo: <IlloRata />,
   },
 ];
 
 const PASSI = [
-  { titolo: "Scopri", testo: "Carica le bollette o dicci quanto spendi. Bastano poche domande." },
+  {
+    titolo: "Scopri",
+    testo:
+      "Carica le bollette o dicci quanto spendi. Karica ti fa poche domande e ti dice dove puoi spendere meno.",
+  },
   { titolo: "Decidi", testo: "Nel configuratore scegli i lavori e vedi cosa ti conviene." },
-  { titolo: "Agisci", testo: "Incentivi, rata e cantiere: ti seguiamo noi fino alla fine." },
+  { titolo: "Agisci", testo: "Incentivi, finanziamento e cantiere: ti seguiamo noi fino alla fine." },
 ];
 
 const AIUTI = [
@@ -52,7 +66,11 @@ const AIUTI = [
     testo: "Una chiamata con il tecnico e qualche foto. Poi decidi tu.",
     illo: <IlloPrezzo />,
   },
-  { titolo: "Le carte", testo: "Incentivi e rata: prepariamo noi le pratiche, tu firmi.", illo: <IlloCarte /> },
+  {
+    titolo: "Le carte",
+    testo: "Incentivi e finanziamento: prepariamo noi le pratiche, tu firmi.",
+    illo: <IlloCarte />,
+  },
   {
     titolo: "Il cantiere",
     testo: "Lo fanno partner certificati. Noi coordiniamo e controlliamo.",
@@ -99,15 +117,11 @@ export default function Home() {
           </span>
           karica
         </a>
-        <a href="#codice" className="st-btn st-btn--piccolo">
-          RICHIEDI IL CODICE
-        </a>
       </header>
 
       <main id="main">
         <section className="st-hero st-largo" aria-labelledby="hero-t">
           <div className="st-hero-testo">
-            <p className="st-etichetta">Si entra solo su invito</p>
             <h1 id="hero-t">Il tuo consulente energetico digitale.</h1>
             <p className="st-sotto">Ti dice cosa conviene fare in casa tua. Poi ti aiuta a farlo.</p>
             <div className="st-azioni">
@@ -119,15 +133,14 @@ export default function Home() {
               </a>
             </div>
             <p className="st-avviso">
-              <strong>Karica apre il 15 gennaio, solo su invito.</strong>{" "}
-              <a href="#codice">Richiedi ora il tuo codice.</a>
+              <strong>Karica apre il 15 gennaio, solo su invito.</strong>
             </p>
           </div>
 
           <div className="st-scena">
             <Raggi className="st-scena-raggi" />
             <Cerchio className="st-scena-cerchio" />
-            <Foto chi="nipote" className="st-scena-nipote" />
+            <Foto chi="papa" className="st-scena-nipote" />
             <Foto chi="nonni" className="st-scena-nonni" />
             <Foto chi="coppia" className="st-scena-coppia" />
             <Cuore className="st-scena-cuore" />
@@ -148,6 +161,7 @@ export default function Home() {
 
         <section id="chiavi" className="st-sezione st-largo" aria-labelledby="chiavi-t">
           <h2 id="chiavi-t">Chiavi in mano.</h2>
+          <p className="st-sotto">Dal preventivo al cantiere, tutto in un&apos;app.</p>
           <ul className="st-tre">
             {CHIAVI.map((c) => (
               <li key={c.titolo}>
@@ -162,8 +176,8 @@ export default function Home() {
               <Cacatua posa="indica" guarda="dx" />
             </div>
             <p>
-              Lavori, incentivi e rata: quello che oggi chiederesti a sportelli diversi, in un solo contratto. E una sola
-              persona da chiamare.
+              Lavori, incentivi e finanziamento: quello che oggi chiederesti a sportelli diversi, in un solo contratto. E
+              una sola persona da chiamare.
             </p>
           </div>
         </section>
@@ -210,13 +224,8 @@ export default function Home() {
           <div className="st-largo">
             <Fase n={2}>Decidi</Fase>
             <h2 id="conf-t">Prova il configuratore.</h2>
+            <p className="st-sotto">Scegli i lavori. Guarda la casa cambiare.</p>
             <Configuratore />
-            <div className="st-prezzo">
-              <Onde className="st-prezzo-segno" />
-              <p>
-                Il prezzo vero arriva così: una chiamata con il tecnico, qualche foto della casa, poi decidi tu.
-              </p>
-            </div>
           </div>
         </section>
 

@@ -11,6 +11,7 @@ export default function Configuratore() {
   const pacchetto = PACCHETTI.find((p) => p.id === scelto)!;
   const [attivi, setAttivi] = useState<LavoroId[]>(pacchetto.lavori);
   const [annuisce, setAnnuisce] = useState(false);
+  const [esito, setEsito] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -23,11 +24,14 @@ export default function Configuratore() {
 
   function scegli(id: PacchettoId) {
     setScelto(id);
-    setAttivi(PACCHETTI.find((p) => p.id === id)!.lavori);
+    const p = PACCHETTI.find((x) => x.id === id)!;
+    setAttivi(p.lavori);
+    setEsito(`La casa con il pacchetto ${p.nome}`);
     reagisci();
   }
 
   function cambia(id: LavoroId) {
+    setEsito(`${attivi.includes(id) ? "Tolto" : "Aggiunto"}: ${LAVORI[id]}`);
     setAttivi((a) => (a.includes(id) ? a.filter((x) => x !== id) : [...a, id]));
     reagisci();
   }
@@ -56,12 +60,19 @@ export default function Configuratore() {
         ))}
       </fieldset>
 
+      <p className="st-pacchetto-scelto" aria-hidden="true">
+        {pacchetto.testo}
+      </p>
+
       <div className="st-conf-corpo">
         <div className="st-conf-casa">
           <Casa attivi={accesi} descrizione={descrizione} />
           <div className="st-conf-uccello">
             <Cacatua posa={annuisce ? "annuisce" : "fermo"} guarda="dx" />
           </div>
+          <p className="st-conf-esito" role="status">
+            {esito || `La casa con il pacchetto ${pacchetto.nome}`}
+          </p>
         </div>
 
         <ul className="st-lavori" aria-label={`Lavori del pacchetto ${pacchetto.nome}`}>
@@ -86,9 +97,16 @@ export default function Configuratore() {
           })}
         </ul>
       </div>
-      <p className="sr-only" role="status">
-        {descrizione}
-      </p>
+      {/* Phone: the ticks are the same for every work, shown once so that
+          house and switches fit in one screen. */}
+      <ul className="st-spunte st-spunte--tutti">
+        {SPUNTE.map((s) => (
+          <li key={s}>
+            <Spunta className="st-spunta" />
+            {s}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

@@ -177,12 +177,6 @@ body:has(.sito) {
   line-height: 1.5;
 }
 
-.st-avviso a {
-  text-decoration: underline;
-  color: inherit;
-  text-underline-offset: 0.2em;
-}
-
 .st-scena {
   position: relative;
   width: 100%;
@@ -554,10 +548,10 @@ body:has(.sito) {
 
 .st-pezzo {
   opacity: 0;
-  transform: translateY(8px) scale(0.92);
+  transform: translateY(8px) scale(0.5);
   transform-box: fill-box;
   transform-origin: 50% 100%;
-  transition: opacity 0.2s ease-out, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.2s ease-out, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .st-pezzo.is-on {
@@ -647,14 +641,6 @@ body:has(.sito) {
   opacity: 0.2;
 }
 
-.st-prezzo {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  margin-top: 3rem;
-}
-
-.st-prezzo p,
 .st-restiamo {
   font-weight: 800;
   font-size: clamp(1.25rem, 2.6vw, 2rem);
@@ -663,13 +649,120 @@ body:has(.sito) {
   text-wrap: pretty;
 }
 
-.st-prezzo p {
-  max-width: 24em;
+.st-conf-esito {
+  margin-top: 0.75rem;
+  text-align: center;
+  font-weight: 800;
+  line-height: 1.3;
 }
 
-.st-prezzo-segno {
-  flex: none;
-  width: clamp(3.5rem, 8vw, 6rem);
+.st-pacchetto-scelto,
+.st-spunte--tutti {
+  display: none;
+}
+
+/* Phone and small tablet: packages, house and switches in a single screen, so
+   that the house is in view while it changes. */
+@media (max-width: 55.99rem) {
+  .st-conf {
+    margin-top: 1.5rem;
+  }
+
+  .st-pacchetti {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .st-pacchetto {
+    padding: 0.7rem 0.25rem;
+    border-radius: 1.1rem;
+    text-align: center;
+    box-shadow: 0 5px 0 var(--k-contorno);
+  }
+
+  .st-pacchetto:has(:checked) {
+    transform: translateY(3px);
+  }
+
+  .st-pacchetto-nome {
+    font-size: 1.1rem;
+  }
+
+  .st-pacchetto-testo {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .st-pacchetto-scelto {
+    display: block;
+    margin-top: 1rem;
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  .st-conf-corpo {
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+
+  .st-conf-casa {
+    width: 100%;
+    max-width: 30rem;
+    margin-inline: auto;
+    padding-top: 0;
+  }
+
+  .st-lavori {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .st-lavoro,
+  .st-lavoro:first-child {
+    padding: 0;
+    border: 0;
+  }
+
+  .st-lavoro button {
+    height: 100%;
+    min-height: 4.5rem;
+    gap: 0.5rem;
+    padding: 0.6rem 0.7rem;
+    border: 2.5px solid var(--k-contorno);
+    border-radius: 1.1rem;
+    background: var(--k-bianco);
+    font-size: 0.95rem;
+  }
+
+  .st-leva {
+    width: 2.75rem;
+    height: 1.6rem;
+  }
+
+  .st-leva::after {
+    top: 0.12rem;
+    left: 0.15rem;
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+
+  .is-on .st-leva::after {
+    transform: translateX(1.1rem);
+  }
+
+  .st-lavoro .st-spunte {
+    display: none;
+  }
+
+  .st-spunte--tutti {
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+  }
 }
 
 /* ── «Ti aiutiamo noi» ── */
@@ -818,6 +911,15 @@ body:has(.sito) {
 }
 
 @media (max-width: 22.5rem) {
+  .st-pacchetto-nome {
+    font-size: 0.95rem;
+  }
+
+  .st-lavoro button {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
   .sito h1 {
     font-size: 2.35rem;
   }
@@ -948,7 +1050,7 @@ body:has(.sito) {
 /* Motion is an extra: without it every section rests in its final state. */
 @media (prefers-reduced-motion: no-preference) {
   .st-striscia-nastro {
-    animation: st-scorre 32s linear infinite;
+    animation: st-scorre 70s linear infinite;
   }
 
   .st-striscia:hover .st-striscia-nastro {

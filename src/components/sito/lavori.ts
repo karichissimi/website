@@ -23,4 +23,4 @@ export const PACCHETTI: { id: PacchettoId; nome: string; testo: string; lavori: 
   },
 ];
 
-export const SPUNTE = ["con incentivo", "a rate", "partner certificato"] as const;
+export const SPUNTE = ["con incentivo", "finanziabile"] as const;

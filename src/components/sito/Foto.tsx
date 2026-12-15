@@ -9,13 +9,13 @@ const FOTO = {
     ritaglio: "M44-40H486V190c0 84-78 124-196 126C158 319 62 286 46 196Z",
     x: 46, y: 22, w: 436, h: 290,
   },
-  nipote: {
-    src: "/sito/nonna-nipote.webp",
-    alt: "Una nonna e la nipotina si abbracciano in cucina",
+  papa: {
+    src: "/sito/papa-bimbo.webp",
+    alt: "Un papà bacia sulla guancia il suo bimbo che ride",
     colore: "var(--k-magenta)",
     macchia: "M22 138C20 60 110 30 206 40c104 10 236 44 232 128-4 92-104 180-214 176C112 340 26 226 22 138Z",
     ritaglio: "M36-40H486V150c-18 92-104 168-206 166C160 314 62 250 36 170Z",
-    x: 44, y: 36, w: 436, h: 275,
+    x: 92, y: 2, w: 312, h: 333.5,
   },
   coppia: {
     src: "/sito/coppia-divano.webp",
