@@ -13,6 +13,8 @@ function confirmationEmail(name: string, source: string) {
     body = `grazie per averci lasciato i tuoi contatti. Ti contattiamo entro 48 ore per spiegarti i passaggi del Family & Friends Round e rispondere a ogni dubbio.`;
   } else if (source === "waitlist") {
     body = `abbiamo ricevuto la tua richiesta di accesso a Karica. Ti mandiamo l'invito personale nel momento esatto in cui l'app arriva nella tua zona — niente prima, niente comunicazioni inutili nel mezzo.`;
+  } else if (source === "codice") {
+    body = `abbiamo ricevuto la tua richiesta del codice. L'app arriva a gennaio, su invito: ti scriviamo noi.`;
   } else if (source === "newsletter") {
     body = `grazie per il tuo interesse in Karica. Ti scriveremo appena ci sono novità sul lancio della piattaforma.`;
   } else {
@@ -78,6 +80,10 @@ export async function POST(request: Request) {
 
     if (!email) {
       return NextResponse.json({ error: "Email richiesta" }, { status: 400 });
+    }
+
+    if (typeof email !== "string" || email.length > 254 || !/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(email)) {
+      return NextResponse.json({ error: "Email non valida" }, { status: 400 });
     }
 
     const baseSource = typeof source === "string" && source ? source : "investiora";

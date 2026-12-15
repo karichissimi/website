@@ -1,0 +1,17 @@
+/* Palette del Brand Manual 01 (13/12/2026): esadecimali letti dai vettori del PDF. */
+:root {
+  /* contorno di cacatua ed elementi illustrati, testi */
+  --k-contorno: #203149;
+  --k-navy: #163149;
+  /* primari */
+  --k-blu: #0c86c7;
+  --k-verde: #45ff4a;
+  /* secondari */
+  --k-magenta: #f30386;
+  --k-giallo: #ffe90c;
+  /* fondo */
+  --k-crema: #fbf3e6;
+  --k-bianco: #ffffff;
+  /* sfumatura del cacatua e dei pulsanti */
+  --k-sfumatura: linear-gradient(90deg, var(--k-blu), var(--k-verde));
+}

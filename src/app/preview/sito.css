@@ -1,0 +1,998 @@
+/* Public home, January launch. Brand Manual 01 (Antonio, December 2026):
+   cream paper, five flat colours, dark-blue hand-drawn outline.
+   Everything is scoped under .sito; content is never hidden on scroll. */
+
+html:has(.sito) {
+  scroll-padding-top: 5.5rem;
+}
+
+body:has(.sito) {
+  background: var(--k-crema);
+}
+
+/* Blue, light blue and green lead; yellow and magenta stay small accents. */
+.sito {
+  --st-cielo: color-mix(in srgb, var(--k-blu) 26%, var(--k-bianco));
+  color: var(--k-navy);
+  background: var(--k-crema);
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  font-synthesis: none;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.sito ::selection {
+  background: var(--k-giallo);
+  color: var(--k-navy);
+}
+
+.sito :focus-visible {
+  outline: 4px solid var(--k-magenta);
+  outline-offset: 3px;
+}
+
+.sito h1,
+.sito h2,
+.sito h3 {
+  font-weight: 800;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.sito h1 {
+  font-size: clamp(2.7rem, 5.6vw, 5rem);
+  letter-spacing: -0.035em;
+}
+
+.sito h2 {
+  font-size: clamp(2.3rem, 5vw, 4.25rem);
+  letter-spacing: -0.035em;
+}
+
+.sito h3 {
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
+}
+
+.st-largo {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.st-sotto {
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  line-height: 1.45;
+  max-width: 34rem;
+  margin-top: 1.25rem;
+  text-wrap: pretty;
+}
+
+/* ── Buttons: rounded block with outline and solid thickness ── */
+.st-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.75rem;
+  padding: 0.75rem 1.75rem;
+  border: 2.5px solid var(--k-contorno);
+  border-radius: 1.35rem;
+  background: var(--k-verde);
+  color: var(--k-navy);
+  box-shadow: 0 7px 0 var(--k-contorno);
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 1.0625rem;
+  line-height: 1.15;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.12s ease-out, box-shadow 0.12s ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.st-btn:hover {
+  transform: translateY(3px);
+  box-shadow: 0 4px 0 var(--k-contorno);
+}
+
+.st-btn:active {
+  transform: translateY(7px);
+  box-shadow: 0 0 0 var(--k-contorno);
+}
+
+.st-btn[aria-disabled="true"] {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+.st-btn--bianco {
+  background: var(--k-bianco);
+}
+
+.st-btn--piccolo {
+  min-height: 2.9rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: 1rem;
+  box-shadow: 0 5px 0 var(--k-contorno);
+  font-size: 0.875rem;
+}
+
+/* ── Header ── */
+.st-testa {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem max(1.25rem, calc((100vw - 76rem) / 2 + 1.25rem)) 0.9rem;
+  background: var(--k-crema);
+}
+
+.st-logo {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0.45rem;
+  font-weight: 800;
+  font-size: 1.7rem;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+
+.st-logo-uccello {
+  width: 1.85rem;
+}
+
+/* ── Hero ── */
+.st-hero {
+  position: relative;
+  display: grid;
+  gap: 2.5rem;
+  padding-block: 1.75rem 3rem;
+}
+
+.st-etichetta {
+  display: inline-block;
+  padding: 0.35rem 0.95rem;
+  border: 2px solid var(--k-contorno);
+  border-radius: 0.8rem;
+  background: var(--k-giallo);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+}
+
+.st-azioni {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.st-scena {
+  position: relative;
+  width: 100%;
+  max-width: 38rem;
+  margin-inline: auto;
+  aspect-ratio: 56 / 54;
+}
+
+.st-scena > * {
+  position: absolute;
+}
+
+.st-foto {
+  display: block;
+  height: auto;
+  overflow: visible;
+}
+
+.st-scena-uccello { left: 15%; top: 4%; width: 24%; }
+.st-scena-nipote { left: 37%; top: 14%; width: 52%; }
+.st-scena-nonni { left: 0; top: 53%; width: 52%; }
+.st-scena-coppia { left: 50%; top: 57%; width: 50%; }
+.st-scena-raggi { left: 7%; top: 0; width: 11%; }
+.st-scena-cerchio { left: 36%; top: 11.5%; width: 60%; }
+.st-scena-cuore { left: 82%; top: 44%; width: 14%; }
+
+.st-scorri {
+  justify-self: center;
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+}
+
+.st-scorri-uccello {
+  width: 4.25rem;
+}
+
+.st-scorri-freccia {
+  width: 2.5rem;
+}
+
+/* ── Moving strip ── */
+.st-striscia {
+  overflow: hidden;
+  padding-block: 1.5rem;
+}
+
+.st-striscia-nastro {
+  display: flex;
+  width: max-content;
+  background: var(--k-navy);
+  color: var(--k-crema);
+  padding-block: 1rem;
+  transform: rotate(-1.2deg);
+  margin-left: -1rem;
+}
+
+.st-striscia-giro {
+  flex: none;
+  white-space: nowrap;
+  font-weight: 800;
+  font-size: clamp(1.25rem, 2.4vw, 1.9rem);
+  letter-spacing: -0.02em;
+}
+
+.st-striscia-giro span {
+  padding-right: 1.25rem;
+}
+
+.st-striscia-giro i {
+  font-style: normal;
+  color: var(--k-verde);
+  padding-left: 1.25rem;
+}
+
+/* ── Sections ── */
+.st-sezione {
+  padding-block: 4.5rem;
+}
+
+.st-banda {
+  position: relative;
+  margin-top: 3.5rem;
+  padding-block: 2.5rem 4.5rem;
+}
+
+.st-banda + .st-banda {
+  margin-top: 0;
+  padding-top: 2.5rem;
+}
+
+.st-banda:has(+ .st-banda) {
+  padding-bottom: 6.5rem;
+}
+
+.st-bordo {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 1px);
+  width: 100%;
+  height: clamp(2.25rem, 6vw, 5.5rem);
+}
+
+.st-banda--verde { background: var(--k-verde); }
+.st-banda--navy { background: var(--k-navy); color: var(--k-crema); }
+.st-banda--crema { background: var(--k-crema); }
+.st-banda--cielo { background: var(--st-cielo); }
+.st-banda--blu { background: var(--k-blu); }
+
+.st-tre {
+  display: grid;
+  gap: 3rem;
+  margin-top: 2.75rem;
+}
+
+.st-tre h3 {
+  margin-top: 1rem;
+}
+
+.st-tre p {
+  margin-top: 0.6rem;
+  max-width: 24rem;
+  text-wrap: pretty;
+}
+
+.st-illo {
+  display: block;
+  width: min(15rem, 72%);
+  height: auto;
+  overflow: visible;
+}
+
+.st-chiusa {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  margin-top: 4rem;
+}
+
+.st-chiusa-uccello {
+  flex: none;
+  width: clamp(5rem, 14vw, 10rem);
+}
+
+.st-chiusa p {
+  font-weight: 800;
+  font-size: clamp(1.25rem, 2.9vw, 2.25rem);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  max-width: 22em;
+  text-wrap: pretty;
+}
+
+/* ── The three phases ── */
+.st-passi {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+}
+
+.st-passi li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  column-gap: 1.25rem;
+  align-items: start;
+}
+
+.st-passo-cifra {
+  grid-row: span 2;
+  height: 7.25rem;
+  width: auto;
+}
+
+.st-passi p {
+  margin-top: 0.6rem;
+  font-size: 1.125rem;
+  text-wrap: pretty;
+}
+
+.st-passo-freccia {
+  display: none;
+}
+
+.st-fase {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+
+.st-fase-cifra {
+  height: 3.75rem;
+  width: auto;
+}
+
+/* ── Bills ── */
+.st-bollette {
+  display: grid;
+  gap: 3rem;
+}
+
+.st-bollette .st-btn {
+  margin-top: 2rem;
+  width: 100%;
+}
+
+.st-smista {
+  position: relative;
+  padding-top: 9rem;
+}
+
+.st-smista-uccello {
+  position: absolute;
+  z-index: 2;
+  top: -1.5rem;
+  left: 1rem;
+  width: 5rem;
+}
+
+.st-smista-uccello > svg:first-child {
+  position: absolute;
+  left: -22%;
+  bottom: -6%;
+  width: 144%;
+  fill: var(--k-blu);
+}
+
+.st-smista-uccello .kk {
+  position: relative;
+}
+
+.st-vaschette {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.st-vaschetta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 1rem;
+}
+
+.st-foglio {
+  width: min(8rem, 78%);
+  height: auto;
+  margin-bottom: -2.5rem;
+  overflow: visible;
+}
+
+.st-vaschetta-nome {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.7rem 0.75rem;
+  border: 2.5px solid var(--k-contorno);
+  border-radius: 1.1rem 1.35rem 1rem 1.5rem;
+  color: var(--k-navy);
+  background: var(--k-crema);
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.st-vaschetta-nome svg {
+  width: 2rem;
+}
+
+.st-vaschetta--luce .st-vaschetta-nome { background: var(--k-giallo); }
+.st-vaschetta--gas .st-vaschetta-nome { background: var(--k-verde); }
+.st-vaschetta--pellet .st-vaschetta-nome { background: var(--k-crema); }
+.st-vaschetta--gpl .st-vaschetta-nome { background: var(--k-blu); color: var(--k-bianco); }
+
+/* where each bill comes from: one pile in the middle, above the trays */
+.st-vaschetta--luce { --dx: 55%; --dy: -35%; --r: -14deg; --t: 0.25s; }
+.st-vaschetta--gas { --dx: -55%; --dy: -40%; --r: 9deg; --t: 0.75s; }
+.st-vaschetta--pellet { --dx: 55%; --dy: -150%; --r: 5deg; --t: 1.25s; }
+.st-vaschetta--gpl { --dx: -55%; --dy: -155%; --r: -6deg; --t: 1.75s; }
+
+/* ── Configurator ── */
+.st-conf {
+  margin-top: 2.25rem;
+}
+
+.st-pacchetti {
+  display: grid;
+  gap: 1rem;
+}
+
+.st-pacchetto {
+  position: relative;
+  display: block;
+  padding: 1rem 1.25rem 1.1rem;
+  border: 2.5px solid var(--k-contorno);
+  border-radius: 1.35rem;
+  background: var(--k-bianco);
+  cursor: pointer;
+  transition: transform 0.12s ease-out, box-shadow 0.12s ease-out;
+  box-shadow: 0 7px 0 var(--k-contorno);
+}
+
+.st-pacchetto input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.st-pacchetto:has(:checked) {
+  transform: translateY(5px);
+  box-shadow: 0 2px 0 var(--k-contorno);
+  background: var(--k-verde);
+}
+
+.st-pacchetto:has(:focus-visible) {
+  outline: 4px solid var(--k-magenta);
+  outline-offset: 3px;
+}
+
+.st-pacchetto-nome {
+  display: block;
+  font-weight: 800;
+  font-size: 1.6rem;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.st-pacchetto-testo {
+  display: block;
+  margin-top: 0.3rem;
+  line-height: 1.4;
+}
+
+.st-conf-corpo {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+
+.st-conf-casa {
+  position: relative;
+  align-self: center;
+  padding-top: 1rem;
+}
+
+.st-casa {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.st-conf-uccello {
+  position: absolute;
+  left: 0;
+  bottom: 9%;
+  width: 11%;
+}
+
+.st-pezzo {
+  opacity: 0;
+  transform: translateY(8px) scale(0.92);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: opacity 0.2s ease-out, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.st-pezzo.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.st-lavori {
+  align-self: center;
+}
+
+.st-lavoro {
+  padding-block: 1rem;
+  border-bottom: 2.5px solid var(--k-contorno);
+}
+
+.st-lavoro:first-child {
+  border-top: 2.5px solid var(--k-contorno);
+}
+
+.st-lavoro button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  min-height: 3rem;
+  text-align: left;
+  font: inherit;
+  font-weight: 800;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  cursor: pointer;
+}
+
+.st-leva {
+  flex: none;
+  position: relative;
+  width: 4rem;
+  height: 2.25rem;
+  border: 2.5px solid var(--k-contorno);
+  border-radius: 1.2rem;
+  background: var(--k-bianco);
+  transition: background-color 0.15s ease-out;
+}
+
+.st-leva::after {
+  content: "";
+  position: absolute;
+  top: 0.2rem;
+  left: 0.2rem;
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 50% 46% 52% 48%;
+  background: var(--k-contorno);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.is-on .st-leva {
+  background: var(--k-verde);
+}
+
+.is-on .st-leva::after {
+  transform: translateX(1.75rem);
+}
+
+.st-spunte {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.st-spunte li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.st-spunta {
+  width: 1.25rem;
+  transition: opacity 0.2s ease-out;
+}
+
+.st-lavoro:not(.is-on) .st-spunta {
+  opacity: 0.2;
+}
+
+.st-prezzo {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 3rem;
+}
+
+.st-prezzo p,
+.st-restiamo {
+  font-weight: 800;
+  font-size: clamp(1.25rem, 2.6vw, 2rem);
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+  text-wrap: pretty;
+}
+
+.st-prezzo p {
+  max-width: 24em;
+}
+
+.st-prezzo-segno {
+  flex: none;
+  width: clamp(3.5rem, 8vw, 6rem);
+}
+
+/* ── «Ti aiutiamo noi» ── */
+.st-aiuto-testa {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.st-aiuto-uccello {
+  flex: none;
+  width: clamp(5rem, 12vw, 9.5rem);
+}
+
+.st-restiamo {
+  margin-top: 3.5rem;
+  max-width: 24em;
+}
+
+/* ── Code request ── */
+.st-codice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+}
+
+.st-codice-foglio {
+  background: var(--k-crema);
+  border: 2.5px solid var(--k-contorno);
+  border-radius: 2rem;
+  box-shadow: 0 10px 0 var(--k-contorno);
+  padding: 2rem 1.35rem 1.75rem;
+}
+
+.st-codice-uccello {
+  position: relative;
+  justify-self: center;
+  width: clamp(8.5rem, 22vw, 16rem);
+}
+
+.st-codice-raggi {
+  position: absolute;
+  width: 24%;
+  right: -14%;
+  top: 2%;
+  transform: scaleX(-1);
+}
+
+.st-modulo {
+  margin-top: 1.75rem;
+}
+
+.st-modulo label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.st-modulo-riga {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.st-modulo input {
+  flex: 1;
+  min-width: 0;
+  min-height: 3.75rem;
+  padding: 0.5rem 1.1rem;
+  border: 2.5px solid var(--k-contorno);
+  border-radius: 1.35rem;
+  background: var(--k-bianco);
+  color: var(--k-navy);
+  font: inherit;
+  font-size: 1.125rem;
+}
+
+.st-modulo input[aria-invalid="true"] {
+  border-color: var(--k-magenta);
+}
+
+.st-esito {
+  min-height: 1.6rem;
+  margin-top: 1.1rem;
+  font-weight: 600;
+}
+
+.st-fatto {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-weight: 800;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.st-fatto-segno {
+  flex: none;
+  width: 4rem;
+}
+
+.st-consenso {
+  margin-top: 0.35rem;
+  font-size: 0.95rem;
+}
+
+.st-consenso a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ── Footer ── */
+.st-piede {
+  background: var(--k-navy);
+  color: var(--k-crema);
+}
+
+.st-piede nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(0.45rem, 2vw, 1.1rem);
+  font-size: clamp(0.85rem, 3.8vw, 1.0625rem);
+  padding-block: 1.75rem;
+}
+
+.st-piede a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+}
+
+.st-piede a:first-child {
+  font-weight: 800;
+}
+
+.st-piede a + a::before {
+  content: "·";
+  margin-right: clamp(0.45rem, 2vw, 1.1rem);
+}
+
+.st-piede a:hover {
+  color: var(--k-verde);
+}
+
+@media (max-width: 22.5rem) {
+  .sito h1 {
+    font-size: 2.35rem;
+  }
+
+  .st-testa {
+    gap: 0.5rem;
+  }
+
+  .st-btn--piccolo {
+    padding-inline: 0.7rem;
+    font-size: 0.78rem;
+  }
+}
+
+/* ── Wider screens ── */
+@media (min-width: 40rem) {
+  .st-azioni,
+  .st-modulo-riga {
+    flex-direction: row;
+  }
+
+  .st-bollette .st-btn {
+    width: auto;
+  }
+
+  .st-pacchetti {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .st-codice-foglio {
+    padding: 3rem;
+  }
+
+  .st-vaschette {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .st-vaschetta--luce { --dx: 160%; --dy: -70%; }
+  .st-vaschetta--gas { --dx: 55%; --dy: -74%; }
+  .st-vaschetta--pellet { --dx: -50%; --dy: -70%; }
+  .st-vaschetta--gpl { --dx: -155%; --dy: -74%; }
+}
+
+@media (min-width: 56rem) {
+  .st-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
+    align-items: center;
+    gap: 1rem 2.5rem;
+    padding-block: 1rem 1.5rem;
+  }
+
+  .st-scorri {
+    grid-column: 1 / -1;
+    margin-top: -1rem;
+  }
+
+  .st-sezione {
+    padding-block: 6.5rem;
+  }
+
+  .st-banda {
+    margin-top: 5.5rem;
+    padding-block: 3.5rem 7rem;
+  }
+
+  .st-banda:has(+ .st-banda) {
+    padding-bottom: 9.5rem;
+  }
+
+  .st-banda + .st-banda {
+    padding-top: 2.5rem;
+  }
+
+  .st-tre {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .st-passi {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4rem;
+  }
+
+  .st-passi li {
+    display: block;
+  }
+
+  .st-passo-cifra {
+    height: 10rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .st-passo-freccia {
+    display: block;
+    position: absolute;
+    top: 3.5rem;
+    left: 7.5rem;
+    width: calc(100% - 6rem);
+    max-width: 11rem;
+  }
+
+  .st-bollette {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 4rem;
+  }
+
+  .st-smista {
+    padding-top: 15.5rem;
+  }
+
+  .st-smista-uccello {
+    top: -2rem;
+    left: 2rem;
+    width: 7.5rem;
+  }
+
+  .st-conf-corpo {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 3.5rem;
+  }
+
+  .st-codice {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    align-items: end;
+  }
+}
+
+/* Motion is an extra: without it every section rests in its final state. */
+@media (prefers-reduced-motion: no-preference) {
+  .st-striscia-nastro {
+    animation: st-scorre 32s linear infinite;
+  }
+
+  .st-striscia:hover .st-striscia-nastro {
+    animation-play-state: paused;
+  }
+
+  .st-scorri-freccia {
+    animation: st-invita 1.8s ease-in-out infinite;
+  }
+
+  .st-smista.is-vola .st-foglio {
+    animation: st-smista 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--t) backwards;
+  }
+
+  .st-pezzo.is-on .st-ventola {
+    transform-box: view-box;
+    transform-origin: 92px 294px;
+    animation: st-gira 1.8s linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-striscia-giro[aria-hidden] {
+    display: none;
+  }
+
+  .st-striscia-nastro {
+    width: calc(100% + 2rem);
+  }
+
+  .st-striscia-giro {
+    flex: 1;
+    white-space: normal;
+    padding-inline: 2rem;
+  }
+
+  .sito *,
+  .sito *::before,
+  .sito *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes st-scorre {
+  from { transform: rotate(-1.2deg) translateX(0); }
+  to { transform: rotate(-1.2deg) translateX(-50%); }
+}
+
+@keyframes st-invita {
+  50% { transform: translateY(8px); }
+}
+
+@keyframes st-smista {
+  from { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); }
+}
+
+@keyframes st-gira {
+  to { transform: rotate(360deg); }
+}

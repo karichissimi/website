@@ -1,0 +1,277 @@
+import type { ReactNode } from "react";
+import Link from "next/link";
+import Bollette from "./Bollette";
+import Cacatua from "./Cacatua";
+import Configuratore from "./Configuratore";
+import Foto from "./Foto";
+import {
+  Bordo,
+  IlloCantiere,
+  IlloCarte,
+  IlloIncentivi,
+  IlloLavori,
+  IlloPrezzo,
+  IlloRata,
+} from "./Illustrazioni";
+import ModuloCodice from "./ModuloCodice";
+import { Cerchio, Cifra, Cuore, Freccia, Onde, Raggi } from "./Segni";
+
+// Texts: option A of the client's document «scelte sezione per sezione»
+// (15 December 2026), copied word for word. No figures anywhere.
+
+const STRISCIA = ["Luce, gas, pellet, GPL", "Incentivi", "Rata", "Partner certificati", "Persone vere, non un call center"];
+
+const CHIAVI = [
+  {
+    titolo: "I lavori",
+    testo:
+      "Ti diciamo cosa conviene, guardando tutta la casa. I lavori li fanno partner certificati, noi coordiniamo e controlliamo.",
+    illo: <IlloLavori />,
+  },
+  {
+    titolo: "Gli incentivi",
+    testo: "Troviamo quelli giusti per te. La pratica la facciamo noi.",
+    illo: <IlloIncentivi />,
+  },
+  {
+    titolo: "La rata",
+    testo: "Quello che resta lo paghi a rate, direttamente in app.",
+    illo: <IlloRata />,
+  },
+];
+
+const PASSI = [
+  { titolo: "Scopri", testo: "Carica le bollette o dicci quanto spendi. Bastano poche domande." },
+  { titolo: "Decidi", testo: "Nel configuratore scegli i lavori e vedi cosa ti conviene." },
+  { titolo: "Agisci", testo: "Incentivi, rata e cantiere: ti seguiamo noi fino alla fine." },
+];
+
+const AIUTI = [
+  {
+    titolo: "Il prezzo vero",
+    testo: "Una chiamata con il tecnico e qualche foto. Poi decidi tu.",
+    illo: <IlloPrezzo />,
+  },
+  { titolo: "Le carte", testo: "Incentivi e rata: prepariamo noi le pratiche, tu firmi.", illo: <IlloCarte /> },
+  {
+    titolo: "Il cantiere",
+    testo: "Lo fanno partner certificati. Noi coordiniamo e controlliamo.",
+    illo: <IlloCantiere />,
+  },
+];
+
+function Fase({ n, colore, children }: { n: 1 | 2 | 3; colore?: string; children: ReactNode }) {
+  return (
+    <p className="st-fase">
+      <Cifra n={n} className="st-fase-cifra" tratto={colore ? 14 : 9} colore={colore} />
+      {children}
+    </p>
+  );
+}
+
+function Striscia() {
+  const giro = (nascosto: boolean) => (
+    <p className="st-striscia-giro" aria-hidden={nascosto || undefined}>
+      {STRISCIA.map((v) => (
+        <span key={v}>
+          {v} <i aria-hidden="true">✦</i>{" "}
+        </span>
+      ))}
+    </p>
+  );
+  return (
+    <div className="st-striscia">
+      <div className="st-striscia-nastro">
+        {giro(false)}
+        {giro(true)}
+      </div>
+    </div>
+  );
+}
+
+export default function Home() {
+  return (
+    <>
+      <header className="st-testa">
+        <a href="#main" className="st-logo" aria-label="Karica">
+          <span className="st-logo-uccello" aria-hidden="true">
+            <Cacatua soloVolto guarda="dx" />
+          </span>
+          karica
+        </a>
+        <a href="#codice" className="st-btn st-btn--piccolo">
+          RICHIEDI IL CODICE
+        </a>
+      </header>
+
+      <main id="main">
+        <section className="st-hero st-largo" aria-labelledby="hero-t">
+          <div className="st-hero-testo">
+            <p className="st-etichetta">Si entra solo su invito</p>
+            <h1 id="hero-t">Il tuo consulente energetico digitale.</h1>
+            <p className="st-sotto">Ti dice cosa conviene fare in casa tua. Poi ti aiuta a farlo.</p>
+            <div className="st-azioni">
+              <a href="#codice" className="st-btn">
+                RICHIEDI IL CODICE
+              </a>
+              <a href="#configuratore" className="st-btn st-btn--bianco">
+                Prova il configuratore
+              </a>
+            </div>
+          </div>
+
+          <div className="st-scena">
+            <Raggi className="st-scena-raggi" />
+            <Cerchio className="st-scena-cerchio" />
+            <Foto chi="nipote" className="st-scena-nipote" />
+            <Foto chi="nonni" className="st-scena-nonni" />
+            <Foto chi="coppia" className="st-scena-coppia" />
+            <Cuore className="st-scena-cuore" />
+            <div className="st-scena-uccello">
+              <Cacatua posa="fermo" guarda="dx" />
+            </div>
+          </div>
+
+          <a href="#chiavi" className="st-scorri" aria-label="Scorri: vai a «Chiavi in mano»">
+            <span className="st-scorri-uccello">
+              <Cacatua posa="indica" guarda="dx" />
+            </span>
+            <Freccia verso="giu" className="st-scorri-freccia" />
+          </a>
+        </section>
+
+        <Striscia />
+
+        <section id="chiavi" className="st-sezione st-largo" aria-labelledby="chiavi-t">
+          <h2 id="chiavi-t">Chiavi in mano.</h2>
+          <ul className="st-tre">
+            {CHIAVI.map((c) => (
+              <li key={c.titolo}>
+                {c.illo}
+                <h3>{c.titolo}</h3>
+                <p>{c.testo}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="st-chiusa">
+            <div className="st-chiusa-uccello">
+              <Cacatua posa="indica" guarda="dx" />
+            </div>
+            <p>
+              Lavori, incentivi e rata: quello che oggi chiederesti a sportelli diversi, in un solo contratto. E una sola
+              persona da chiamare.
+            </p>
+          </div>
+        </section>
+
+        <section className="st-sezione st-banda st-banda--verde" aria-labelledby="passi-t">
+          <Bordo colore="var(--k-verde)" />
+          <div className="st-largo">
+            <h2 id="passi-t">Scopri, decidi, agisci.</h2>
+            <ol className="st-passi">
+              {PASSI.map((p, i) => (
+                <li key={p.titolo}>
+                  <Cifra n={i + 1} className="st-passo-cifra" />
+                  <h3>{p.titolo}</h3>
+                  <p>{p.testo}</p>
+                  {i < PASSI.length - 1 && <Freccia verso="dx" className="st-passo-freccia" />}
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section id="bollette" className="st-sezione st-banda st-banda--navy" aria-labelledby="bollette-t">
+          <Bordo colore="var(--k-navy)" />
+          <div className="st-largo st-bollette">
+            <div className="st-bollette-testo">
+              <Fase n={1} colore="var(--k-verde)">
+                Scopri
+              </Fase>
+              <h2 id="bollette-t">Le bollette, lette per te.</h2>
+              <p className="st-sotto">
+                Carica luce, gas, pellet o GPL tutte insieme: Karica le riconosce e ti dice com&apos;è fatta la tua
+                spesa. Non le hai sotto mano? Basta dire quanto spendi.
+              </p>
+              <a href="#configuratore" className="st-btn">
+                Prova il configuratore
+              </a>
+            </div>
+            <Bollette />
+          </div>
+        </section>
+
+        <section id="configuratore" className="st-sezione st-banda st-banda--crema" aria-labelledby="conf-t">
+          <Bordo colore="var(--k-crema)" />
+          <div className="st-largo">
+            <Fase n={2}>Decidi</Fase>
+            <h2 id="conf-t">Prova il configuratore.</h2>
+            <Configuratore />
+            <div className="st-prezzo">
+              <Onde className="st-prezzo-segno" />
+              <p>
+                Il prezzo vero arriva così: una chiamata con il tecnico, qualche foto della casa, poi decidi tu.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="st-sezione st-banda st-banda--cielo" aria-labelledby="aiuto-t">
+          <Bordo colore="var(--st-cielo)" />
+          <div className="st-largo">
+            <div className="st-aiuto-testa">
+              <div>
+                <Fase n={3}>Agisci</Fase>
+                <h2 id="aiuto-t">Poi ti aiutiamo noi.</h2>
+                <p className="st-sotto">
+                  Ti diciamo cosa fare e ti aiutiamo a farlo. L&apos;AI fa i conti, le persone ci mettono la faccia.
+                </p>
+              </div>
+              <div className="st-aiuto-uccello">
+                <Cacatua posa="annuisce" guarda="sx" />
+              </div>
+            </div>
+            <ul className="st-tre">
+              {AIUTI.map((c) => (
+                <li key={c.titolo}>
+                  {c.illo}
+                  <h3>{c.titolo}</h3>
+                  <p>{c.testo}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="st-restiamo">
+              E dopo il cantiere restiamo: in app segui bollette, lavori e impianto.
+            </p>
+          </div>
+        </section>
+
+        <section id="codice" className="st-sezione st-banda st-banda--blu" aria-labelledby="codice-t">
+          <Bordo colore="var(--k-blu)" />
+          <div className="st-largo st-codice">
+            <div className="st-codice-foglio">
+              <h2 id="codice-t">Richiedi il codice.</h2>
+              <p className="st-sotto">
+                L&apos;app arriva a gennaio, su invito. Lasciaci la tua email e ti scriviamo noi.
+              </p>
+              <ModuloCodice />
+            </div>
+            <div className="st-codice-uccello">
+              <Raggi className="st-codice-raggi" />
+              <Cacatua posa="indica" guarda="sx" />
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="st-piede">
+        <nav className="st-largo" aria-label="Note a piè di pagina">
+          <a href="#main">Karica</a>
+          <Link href="/privacy-policy">Privacy</Link>
+          <Link href="/cookie-policy">Cookie Policy</Link>
+          <Link href="/note-legali">Note legali</Link>
+        </nav>
+      </footer>
+    </>
+  );
+}
