@@ -118,6 +118,10 @@ export default function Home() {
                 Prova il configuratore
               </a>
             </div>
+            <p className="st-avviso">
+              <strong>Karica apre il 15 gennaio, solo su invito.</strong>{" "}
+              <a href="#codice">Richiedi ora il tuo codice.</a>
+            </p>
           </div>
 
           <div className="st-scena">

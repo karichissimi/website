@@ -9,7 +9,7 @@ import "./countdown.css";
 
 const TITLE = "Karica — Il tuo consulente energetico digitale";
 const DESCRIPTION =
-  "Incentivi, finanziamento ed esecuzione dei lavori in un unico percorso digitale, anche senza anticipo. Il 15 dicembre alle 11:00 succede qualcosa: lascia la tua email.";
+  "Incentivi, finanziamento ed esecuzione dei lavori in un unico percorso digitale, anche senza anticipo.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     type: "website",
     locale: "it_IT",
     siteName: "Karica",
-    images: [{ url: "/og-karica.png", width: 1200, height: 630, alt: "Karica" }],
+    images: [{ url: "/og-karica-ai.png", width: 1200, height: 630, alt: "Karica" }],
   },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/og-karica.png"] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/og-karica-ai.png"] },
 };
 
 const faqSchema = {

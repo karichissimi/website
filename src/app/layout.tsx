@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     url: "./",
     images: [
       {
-        url: "/og-karica.png",
+        url: "/og-karica-ai.png",
         width: 1200,
         height: 630,
         alt: "Karica — il tuo consulente energetico digitale",
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     title: "Karica — Il tuo consulente energetico digitale",
     description:
       "Incentivi, finanziamento ed esecuzione dei lavori in un unico percorso digitale, anche senza anticipo.",
-    images: ["/og-karica.png"],
+    images: ["/og-karica-ai.png"],
   },
 };
 
@@ -67,7 +67,7 @@ const organizationSchema = {
   legalName: "Karica S.r.l.",
   url: "https://www.karica.ai",
   logo: "https://www.karica.ai/graphics/Karica_Logo_Felice.png",
-  image: "https://www.karica.ai/og-karica.png",
+  image: "https://www.karica.ai/og-karica-ai.png",
   description:
     "Piattaforma digitale per la transizione energetica: diagnosi, interventi di efficienza, finanziamenti green e Comunità Energetiche Rinnovabili in un unico ecosistema.",
   foundingDate: "2025",

@@ -171,6 +171,18 @@ body:has(.sito) {
   margin-top: 2rem;
 }
 
+.st-avviso {
+  margin-top: 1.75rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.st-avviso a {
+  text-decoration: underline;
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
 .st-scena {
   position: relative;
   width: 100%;
