@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
-import NidoShell from "@/components/nido/NidoShell";
-import CountdownHome from "@/components/countdown/CountdownHome";
-import { FAQ } from "@/components/countdown/content";
-import "./countdown.css";
+import { Poppins } from "next/font/google";
+import Home from "@/components/sito/Home";
+import "@/components/sito/colori.css";
+import "./sito.css";
 
-// The product home (Hero, AppInAzione, ComeFunziona, PerChi, CER, …) is
-// parked in src/components/home/ while the countdown campaign is live.
+const poppins = Poppins({
+  weight: ["400", "600", "800"],
+  subsets: ["latin"],
+  variable: "--font-poppins",
+  display: "swap",
+});
 
 const TITLE = "Karica — Il tuo consulente energetico digitale";
 const DESCRIPTION =
@@ -26,24 +30,11 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/og-karica-testata.png"] },
 };
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: FAQ.map((item) => ({
-    "@type": "Question",
-    name: item.q.it,
-    acceptedAnswer: { "@type": "Answer", text: item.a.it },
-  })),
-};
-
-export default function Home() {
+export default function HomePage() {
   return (
-    <NidoShell header={false}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-      <CountdownHome />
-    </NidoShell>
+    <div className={`sito ${poppins.variable}`} lang="it">
+      {/* Countdown parked for now: see components/sito/Countdown.tsx */}
+      <Home />
+    </div>
   );
 }
