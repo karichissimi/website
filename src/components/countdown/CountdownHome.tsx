@@ -8,6 +8,7 @@ import { haptic } from "@/lib/haptics";
 import { useLang } from "@/lib/i18n";
 import { NidoLang } from "@/components/nido/NidoChrome";
 import { LAUNCH_AT, FAQ } from "./content";
+import Tappo from "./Tappo";
 
 const ROTATE_MS = 4000;
 
@@ -101,6 +102,8 @@ export default function CountdownHome() {
 
   const left = now === null ? null : remaining(now);
   const done = left !== null && left.total === 0;
+
+  if (done) return <Tappo />;
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();

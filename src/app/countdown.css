@@ -342,3 +342,28 @@
     transform: none;
   }
 }
+
+/* ---- Tappo: shown when the countdown reaches zero ---- */
+.tp{position:fixed;inset:0;z-index:1000;background:#FBF3E6;color:#163149;display:flex;flex-direction:column;overflow:hidden}
+.tp-head{padding:22px 24px;display:flex;justify-content:center}
+.tp-logo{background:#163149;color:#45FF4A;font-weight:800;font-size:20px;letter-spacing:-.02em;padding:6px 20px 8px;border-radius:999px;line-height:1}
+.tp-main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,3vh,28px);padding:0 20px 8vh;position:relative}
+.tp-stage{position:relative;width:clamp(150px,30vh,240px);aspect-ratio:125/260}
+.tp-blob{position:absolute;border-radius:58% 42% 55% 45%/48% 60% 40% 52%}
+.tp-b1{background:#FEEA0A;width:120%;height:58%;left:-12%;top:30%;transform:rotate(-8deg)}
+.tp-b2{background:#F30386;width:34%;height:16%;right:-22%;top:16%;border-radius:50% 60% 45% 55%}
+.tp-bird{position:relative;display:block;width:100%;height:100%;transform-origin:50% 92%;animation:tp-breathe 3.2s ease-in-out infinite}
+@keyframes tp-breathe{0%,100%{transform:translateY(0) rotate(0) scale(1,1)}25%{transform:translateY(-2%) rotate(-2.5deg) scale(1.015,1.03)}50%{transform:translateY(-3%) rotate(0) scale(1.02,1.035)}75%{transform:translateY(-1%) rotate(2.5deg) scale(1.01,1.02)}}
+.tp-title{font-weight:900;font-size:clamp(48px,15vw,120px);letter-spacing:-.045em;line-height:.95;text-align:center;margin:0}
+.tp-u{position:relative;display:inline-block}
+.tp-u svg{position:absolute;left:-2%;bottom:-.16em;width:104%;height:.3em;overflow:visible}
+.tp-u path{fill:none;stroke:#45FF4A;stroke-width:9;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:tp-draw 1.1s .4s cubic-bezier(.6,0,.2,1) forwards}
+.tp-dots span{display:inline-block;color:#0C86C7;animation:tp-dot 1.5s infinite}
+.tp-dots span:nth-child(2){animation-delay:.2s}.tp-dots span:nth-child(3){animation-delay:.4s}
+@keyframes tp-dot{0%,60%,100%{opacity:.15;transform:translateY(0)}20%{opacity:1;transform:translateY(-.12em)}}
+@keyframes tp-draw{to{stroke-dashoffset:0}}
+.tp-squig{position:absolute;fill:none;stroke:#163149;stroke-width:3.5;stroke-linecap:round}
+.tp-s1{width:60px;left:8%;top:18%;transform:rotate(-14deg)}
+.tp-s2{width:46px;right:9%;bottom:20%;stroke:#0C86C7;transform:rotate(18deg)}
+@media (max-width:600px){.tp-s2{bottom:auto;top:52%;right:5%}}
+@media (prefers-reduced-motion:reduce){.tp-bird,.tp-dots span{animation:none}.tp-dots span{opacity:1}.tp-u path{animation:none;stroke-dashoffset:0}}
