@@ -12,6 +12,7 @@ body:has(.sito) {
 
 /* Blue, light blue and green lead; yellow and magenta stay small accents. */
 .sito {
+  --st-fondo: var(--k-crema);
   --st-cielo: color-mix(in srgb, var(--k-blu) 26%, var(--k-bianco));
   color: var(--k-navy);
   background: var(--k-crema);
@@ -195,7 +196,6 @@ body:has(.sito) {
   overflow: visible;
 }
 
-.st-scena-uccello { left: 15%; top: 4%; width: 24%; }
 .st-scena-nipote { left: 37%; top: 14%; width: 52%; }
 .st-scena-nonni { left: 0; top: 53%; width: 52%; }
 .st-scena-coppia { left: 50%; top: 57%; width: 50%; }
@@ -205,14 +205,9 @@ body:has(.sito) {
 
 .st-scorri {
   justify-self: center;
-  display: flex;
-  align-items: flex-end;
-  gap: 1rem;
-  padding: 0.5rem 1rem;
-}
-
-.st-scorri-uccello {
-  width: 4.25rem;
+  position: relative;
+  display: block;
+  padding: 2.5rem 1rem 0.5rem;
 }
 
 .st-scorri-freccia {
@@ -290,7 +285,7 @@ body:has(.sito) {
 .st-banda--verde { background: var(--k-verde); }
 .st-banda--navy { background: var(--k-navy); color: var(--k-crema); }
 .st-banda--crema { background: var(--k-crema); }
-.st-banda--cielo { background: var(--st-cielo); }
+.st-banda--cielo { background: var(--st-cielo); --st-fondo: var(--st-cielo); }
 .st-banda--blu { background: var(--k-blu); }
 
 .st-tre {
@@ -323,11 +318,6 @@ body:has(.sito) {
   margin-top: 4rem;
 }
 
-.st-chiusa-uccello {
-  flex: none;
-  width: clamp(5rem, 14vw, 10rem);
-}
-
 .st-chiusa p {
   font-weight: 800;
   font-size: clamp(1.25rem, 2.9vw, 2.25rem);
@@ -340,7 +330,7 @@ body:has(.sito) {
 /* ── The three phases ── */
 .st-passi {
   display: grid;
-  gap: 2.5rem;
+  gap: 3.5rem;
   margin-top: 2.5rem;
 }
 
@@ -369,6 +359,7 @@ body:has(.sito) {
 }
 
 .st-fase {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -397,26 +388,6 @@ body:has(.sito) {
 .st-smista {
   position: relative;
   padding-top: 9rem;
-}
-
-.st-smista-uccello {
-  position: absolute;
-  z-index: 2;
-  top: -1.5rem;
-  left: 1rem;
-  width: 5rem;
-}
-
-.st-smista-uccello > svg:first-child {
-  position: absolute;
-  left: -22%;
-  bottom: -6%;
-  width: 144%;
-  fill: var(--k-blu);
-}
-
-.st-smista-uccello .kk {
-  position: relative;
 }
 
 .st-vaschette {
@@ -543,13 +514,6 @@ body:has(.sito) {
   width: 100%;
   height: auto;
   overflow: visible;
-}
-
-.st-conf-uccello {
-  position: absolute;
-  left: 0;
-  bottom: 9%;
-  width: 11%;
 }
 
 .st-pezzo {
@@ -779,11 +743,6 @@ body:has(.sito) {
   gap: 1rem;
 }
 
-.st-aiuto-uccello {
-  flex: none;
-  width: clamp(5rem, 12vw, 9.5rem);
-}
-
 .st-restiamo {
   margin-top: 3.5rem;
   max-width: 24em;
@@ -797,6 +756,7 @@ body:has(.sito) {
 }
 
 .st-codice-foglio {
+  position: relative;
   background: var(--k-crema);
   border: 2.5px solid var(--k-contorno);
   border-radius: 2rem;
@@ -804,7 +764,7 @@ body:has(.sito) {
   padding: 2rem 1.35rem 1.75rem;
 }
 
-.st-codice-uccello {
+.st-codice-spalla {
   position: relative;
   justify-self: center;
   width: clamp(8.5rem, 22vw, 16rem);
@@ -881,6 +841,196 @@ body:has(.sito) {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
+
+/* ── The bird ──
+   One mascot, one layer. Content is lifted above the layer, so the bird flies
+   behind texts and pictures; the section backgrounds stay below it. */
+.sito main {
+  position: relative;
+}
+
+.st-hero > *,
+#chiavi > *,
+.st-banda > .st-largo,
+.st-striscia {
+  position: relative;
+  z-index: 2;
+}
+
+.st-uccellino {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  overflow: clip;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+}
+
+.st-uccellino.is-pronto { opacity: 1; }
+.st-uccellino.is-davanti { z-index: 3; }
+
+.st-uccellino-corpo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.st-uccellino .kk {
+  position: relative;
+}
+
+.st-pezzetta {
+  position: absolute;
+  left: -24%;
+  bottom: 4%;
+  width: 148%;
+  height: auto;
+  overflow: visible;
+  opacity: 0;
+  transform: scale(0.3, 0.7) rotate(-6deg);
+  transition: opacity 0.12s ease-out, transform 0.12s ease-out;
+}
+
+.is-posato .st-pezzetta {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.18s ease-out, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.is-piena .st-pezzetta {
+  left: -42%;
+  bottom: 9%;
+  width: 184%;
+}
+
+.is-piena.is-posato .st-pezzetta {
+  transform: scaleY(1.32);
+}
+
+/* on the house: smaller, so that the drawing stays readable */
+.is-davanti .st-pezzetta {
+  left: -38%;
+  width: 116%;
+}
+
+.st-pezzetta--giallo { fill: var(--k-giallo); }
+.st-pezzetta--magenta { fill: var(--k-magenta); }
+.st-pezzetta--verde { fill: var(--k-verde); }
+
+/* Perches: empty spots, always clear of texts and controls. `--scarto` (share of
+   the screen height) puts in sequence the perches that sit on the same row. */
+.st-posatoio {
+  --scarto: 0;
+  position: absolute;
+  display: block;
+  aspect-ratio: 120 / 252;
+  pointer-events: none;
+}
+
+.st-p-scena { left: 20%; top: 4%; width: 22%; }
+.st-p-scorri { right: 100%; bottom: 0.5rem; width: 3.75rem; }
+
+/* right after the last word of a title, feet on its baseline */
+.st-p-titolo {
+  display: inline; /* keeps its static position on the line of the title */
+  width: 0.98em;
+  margin-left: 0.35em;
+  margin-top: calc(0.9em - 0.98em * 2.1);
+}
+
+.st-carta-figura {
+  position: relative;
+}
+
+.st-p-carta { left: calc(min(15rem, 72%) + 0.9rem); bottom: 0; width: 4rem; }
+.st-p-chiusa { position: relative; flex: none; width: clamp(4.5rem, 10vw, 7.5rem); }
+.st-p-passo { right: 0.5rem; bottom: calc(100% - 1.8rem); width: 2.6rem; }
+.st-p-smista { top: -1rem; left: 1rem; width: 4.5rem; }
+/* phone: below the trays, on the edge of the next section */
+.st-p-smista--fine { left: auto; right: 1.5rem; top: 100%; width: 2.6rem; }
+.st-p-fase { right: 1rem; bottom: 0; width: 2.6rem; }
+.st-p-apertura { display: none; }
+.st-p-pacchetto { display: none; }
+.st-p-casa { left: 0; bottom: 9%; width: 11%; }
+.st-p-aiuto { position: relative; flex: none; width: clamp(4.5rem, 10vw, 8rem); }
+.st-p-restiamo { display: none; }
+.st-p-codice { position: relative; width: 100%; }
+.st-p-foglio { right: 1.75rem; bottom: 100%; width: 3.4rem; }
+
+.st-codice-raggi {
+  opacity: 0;
+  transition: opacity 0.2s ease-out;
+}
+
+[data-qui] + .st-codice-raggi { opacity: 1; }
+
+@media (min-width: 56rem) {
+  .st-p-carta { width: 5rem; }
+  .st-tre li:nth-child(1) .st-p-carta { --scarto: -0.16; }
+  .st-tre li:nth-child(3) .st-p-carta { --scarto: 0.16; }
+
+  .st-p-passo { left: 19.2rem; right: auto; top: 1.6rem; bottom: auto; width: 4rem; --scarto: -0.12; }
+  .st-passi li:nth-child(2) .st-p-passo { --scarto: 0; }
+  .st-passi li:nth-child(3) .st-p-passo { left: 6.5rem; --scarto: 0.12; }
+
+  .st-p-smista { top: -1rem; left: 2rem; width: 6.5rem; --scarto: -0.08; }
+  .st-p-smista--fine { left: auto; right: 2rem; --scarto: 0.16; }
+  .st-p-fase { display: none; }
+
+  .st-conf { position: relative; }
+  .st-p-pacchetto { display: block; right: 2rem; bottom: 100%; width: 4.5rem; }
+  .st-restiamo { position: relative; }
+  .st-p-restiamo { display: block; left: calc(100% + 1rem); bottom: 0; width: 3.4rem; }
+  .st-p-foglio { display: none; }
+}
+
+/* On the phone the opening photos can be below the fold: start from the title. */
+@media (min-width: 22.51rem) and (max-width: 27rem) {
+  .sito h1 { position: relative; }
+  .st-p-apertura { display: block; right: 0.35em; bottom: 0.15em; width: 1.05em; }
+}
+
+@media (min-width: 25rem) and (max-width: 27rem) {
+  .st-p-apertura { width: 0.82em; }
+}
+
+@media (max-width: 22.5rem) {
+  .st-p-titolo { display: none; }
+  .st-p-passo { width: 2rem; }
+}
+
+/* ── Highlighter strokes behind key words ── */
+.sito h1,
+.sito h2,
+.st-chiusa p,
+.st-restiamo {
+  isolation: isolate;
+}
+
+.st-evidenzia {
+  position: relative;
+  white-space: nowrap;
+  color: var(--k-navy);
+}
+
+.st-evidenzia::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 22% -0.09em 12%;
+  border-radius: 0.5em 0.18em 0.42em 0.14em / 0.22em 0.3em 0.16em 0.34em;
+  transform: rotate(-1.4deg) skewX(-7deg);
+}
+
+/* on navy the letters are dark too: the stroke has to hold them entirely */
+.st-banda--navy .st-evidenzia::before { inset: 6% -0.12em 4%; }
+
+.st-evidenzia--giallo::before { background: var(--k-giallo); }
+.st-evidenzia--verde::before { background: var(--k-verde); }
 
 /* ── Footer ── */
 .st-piede {
@@ -1034,12 +1184,6 @@ body:has(.sito) {
 
   .st-smista {
     padding-top: 15.5rem;
-  }
-
-  .st-smista-uccello {
-    top: -2rem;
-    left: 2rem;
-    width: 7.5rem;
   }
 
   .st-conf-corpo {

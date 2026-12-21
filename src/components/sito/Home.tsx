@@ -15,6 +15,7 @@ import {
 } from "./Illustrazioni";
 import ModuloCodice from "./ModuloCodice";
 import { Cerchio, Cifra, Cuore, Freccia, Raggi } from "./Segni";
+import Uccellino, { Posatoio } from "./Uccellino";
 
 // Texts: option A of the client's document «scelte sezione per sezione»
 // (15 December 2026), then the client's corrections of the same day. The only
@@ -83,7 +84,30 @@ function Fase({ n, colore, children }: { n: 1 | 2 | 3; colore?: string; children
     <p className="st-fase">
       <Cifra n={n} className="st-fase-cifra" tratto={colore ? 14 : 9} colore={colore} />
       {children}
+      {n === 1 && <Posatoio className="st-p-fase" guarda="sx" tono="giallo" piena />}
     </p>
+  );
+}
+
+/** Highlighter stroke behind a key word. The text stays dark on a light colour. */
+function Evidenzia({ tono = "giallo", children }: { tono?: "giallo" | "verde"; children: ReactNode }) {
+  return <span className={`st-evidenzia st-evidenzia--${tono}`}>{children}</span>;
+}
+
+function Carte({ voci, tono }: { voci: typeof CHIAVI; tono: "giallo" | "magenta" }) {
+  return (
+    <ul className="st-tre">
+      {voci.map((c) => (
+        <li key={c.titolo}>
+          <div className="st-carta-figura">
+            {c.illo}
+            <Posatoio className="st-p-carta" posa="indica" guarda="sx" tono={tono} />
+          </div>
+          <h3>{c.titolo}</h3>
+          <p>{c.testo}</p>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -122,9 +146,13 @@ export default function Home() {
       </header>
 
       <main id="main">
+        <Uccellino />
         <section className="st-hero st-largo" aria-labelledby="hero-t">
           <div className="st-hero-testo">
-            <h1 id="hero-t">Il tuo consulente energetico digitale.</h1>
+            <h1 id="hero-t">
+              Il tuo <Evidenzia>consulente</Evidenzia> energetico digitale.
+              <Posatoio className="st-p-apertura" guarda="sx" tono="magenta" />
+            </h1>
             <p className="st-sotto">Ti dice cosa conviene fare in casa tua. Poi ti aiuta a farlo.</p>
             <div className="st-azioni">
               <a href="#codice" className="st-btn">
@@ -146,15 +174,11 @@ export default function Home() {
             <Foto chi="nonni" className="st-scena-nonni" />
             <Foto chi="coppia" className="st-scena-coppia" />
             <Cuore className="st-scena-cuore" />
-            <div className="st-scena-uccello">
-              <Cacatua posa="fermo" guarda="dx" />
-            </div>
+            <Posatoio className="st-p-scena" guarda="dx" tono="giallo" />
           </div>
 
           <a href="#chiavi" className="st-scorri" aria-label="Scorri: vai a «Chiavi in mano»">
-            <span className="st-scorri-uccello">
-              <Cacatua posa="indica" guarda="dx" />
-            </span>
+            <Posatoio className="st-p-scorri" posa="indica" guarda="dx" tono="magenta" />
             <Freccia verso="giu" className="st-scorri-freccia" />
           </a>
         </section>
@@ -162,24 +186,17 @@ export default function Home() {
         <Striscia />
 
         <section id="chiavi" className="st-sezione st-largo" aria-labelledby="chiavi-t">
-          <h2 id="chiavi-t">Chiavi in mano.</h2>
+          <h2 id="chiavi-t">
+            <Evidenzia tono="verde">Chiavi</Evidenzia> in mano.
+            <Posatoio className="st-p-titolo" guarda="sx" tono="giallo" />
+          </h2>
           <p className="st-sotto">Dal preventivo al cantiere, tutto in un&apos;app.</p>
-          <ul className="st-tre">
-            {CHIAVI.map((c) => (
-              <li key={c.titolo}>
-                {c.illo}
-                <h3>{c.titolo}</h3>
-                <p>{c.testo}</p>
-              </li>
-            ))}
-          </ul>
+          <Carte voci={CHIAVI} tono="magenta" />
           <div className="st-chiusa">
-            <div className="st-chiusa-uccello">
-              <Cacatua posa="indica" guarda="dx" />
-            </div>
+            <Posatoio className="st-p-chiusa" posa="indica" guarda="dx" tono="magenta" />
             <p>
-              Lavori, incentivi e finanziamento: quello che oggi chiederesti a sportelli diversi, in un solo contratto. E
-              una sola persona da chiamare.
+              Lavori, incentivi e finanziamento: quello che oggi chiederesti a sportelli diversi, in{" "}
+              <Evidenzia>un solo contratto</Evidenzia>. E una sola persona da chiamare.
             </p>
           </div>
         </section>
@@ -187,7 +204,10 @@ export default function Home() {
         <section className="st-sezione st-banda st-banda--verde" aria-labelledby="passi-t">
           <Bordo colore="var(--k-verde)" />
           <div className="st-largo">
-            <h2 id="passi-t">Scopri, decidi, agisci.</h2>
+            <h2 id="passi-t">
+              Scopri, decidi, <Evidenzia>agisci.</Evidenzia>
+              <Posatoio className="st-p-titolo" guarda="sx" tono="magenta" piena />
+            </h2>
             <ol className="st-passi">
               {PASSI.map((p, i) => (
                 <li key={p.titolo}>
@@ -195,6 +215,13 @@ export default function Home() {
                   <h3>{p.titolo}</h3>
                   <p>{p.testo}</p>
                   {i < PASSI.length - 1 && <Freccia verso="dx" className="st-passo-freccia" />}
+                  <Posatoio
+                    className="st-p-passo"
+                    guarda={i < PASSI.length - 1 ? "dx" : "sx"}
+                    posa={i < PASSI.length - 1 ? "fermo" : "indica"}
+                    tono={i === 1 ? "magenta" : "giallo"}
+                    piena
+                  />
                 </li>
               ))}
             </ol>
@@ -208,7 +235,9 @@ export default function Home() {
               <Fase n={1} colore="var(--k-verde)">
                 Scopri
               </Fase>
-              <h2 id="bollette-t">Le bollette, lette per te.</h2>
+              <h2 id="bollette-t">
+                Le bollette, <Evidenzia>lette per te.</Evidenzia>
+              </h2>
               <p className="st-sotto">
                 Carica luce, gas, pellet o GPL tutte insieme: Karica le riconosce e ti dice com&apos;è fatta la tua
                 spesa. Non le hai sotto mano? Basta dire quanto spendi.
@@ -225,7 +254,10 @@ export default function Home() {
           <Bordo colore="var(--k-crema)" />
           <div className="st-largo">
             <Fase n={2}>Decidi</Fase>
-            <h2 id="conf-t">Prova il configuratore.</h2>
+            <h2 id="conf-t">
+              Prova il <Evidenzia tono="verde">configuratore.</Evidenzia>
+              <Posatoio className="st-p-titolo" guarda="sx" tono="giallo" />
+            </h2>
             <p className="st-sotto">Scegli i lavori. Guarda la casa cambiare.</p>
             <Configuratore />
           </div>
@@ -237,26 +269,19 @@ export default function Home() {
             <div className="st-aiuto-testa">
               <div>
                 <Fase n={3}>Agisci</Fase>
-                <h2 id="aiuto-t">Poi ti aiutiamo noi.</h2>
+                <h2 id="aiuto-t">
+                  Poi ti aiutiamo <Evidenzia>noi.</Evidenzia>
+                </h2>
                 <p className="st-sotto">
                   Ti diciamo cosa fare e ti aiutiamo a farlo. L&apos;AI fa i conti, le persone ci mettono la faccia.
                 </p>
               </div>
-              <div className="st-aiuto-uccello">
-                <Cacatua posa="annuisce" guarda="sx" />
-              </div>
+              <Posatoio className="st-p-aiuto" posa="annuisce" guarda="sx" tono="magenta" />
             </div>
-            <ul className="st-tre">
-              {AIUTI.map((c) => (
-                <li key={c.titolo}>
-                  {c.illo}
-                  <h3>{c.titolo}</h3>
-                  <p>{c.testo}</p>
-                </li>
-              ))}
-            </ul>
+            <Carte voci={AIUTI} tono="giallo" />
             <p className="st-restiamo">
-              E dopo il cantiere restiamo: in app segui bollette, lavori e impianto.
+              E dopo il cantiere <Evidenzia>restiamo</Evidenzia>: in app segui bollette, lavori e impianto.
+              <Posatoio className="st-p-restiamo" posa="annuisce" guarda="sx" tono="verde" />
             </p>
           </div>
         </section>
@@ -265,15 +290,18 @@ export default function Home() {
           <Bordo colore="var(--k-blu)" />
           <div className="st-largo st-codice">
             <div className="st-codice-foglio">
-              <h2 id="codice-t">Richiedi il codice.</h2>
+              <Posatoio className="st-p-foglio" guarda="sx" tono="giallo" />
+              <h2 id="codice-t">
+                Richiedi il <Evidenzia>codice.</Evidenzia>
+              </h2>
               <p className="st-sotto">
                 L&apos;app arriva a gennaio, su invito. Lasciaci la tua email e ti scriviamo noi.
               </p>
               <ModuloCodice />
             </div>
-            <div className="st-codice-uccello">
+            <div className="st-codice-spalla">
+              <Posatoio className="st-p-codice" posa="indica" guarda="sx" tono="giallo" />
               <Raggi className="st-codice-raggi" />
-              <Cacatua posa="indica" guarda="sx" />
             </div>
           </div>
         </section>

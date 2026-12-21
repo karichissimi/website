@@ -1,39 +1,29 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import Cacatua from "./Cacatua";
+import { useState } from "react";
 import Casa from "./Casa";
 import { Spunta } from "./Segni";
 import { LAVORI, PACCHETTI, SPUNTE, type LavoroId, type PacchettoId } from "./lavori";
+import { faiAnnuire, Posatoio } from "./Uccellino";
 
 export default function Configuratore() {
   const [scelto, setScelto] = useState<PacchettoId>("premium");
   const pacchetto = PACCHETTI.find((p) => p.id === scelto)!;
   const [attivi, setAttivi] = useState<LavoroId[]>(pacchetto.lavori);
-  const [annuisce, setAnnuisce] = useState(false);
   const [esito, setEsito] = useState("");
-  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-
-  useEffect(() => () => clearTimeout(timer.current), []);
-
-  function reagisci() {
-    setAnnuisce(true);
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => setAnnuisce(false), 1600);
-  }
 
   function scegli(id: PacchettoId) {
     setScelto(id);
     const p = PACCHETTI.find((x) => x.id === id)!;
     setAttivi(p.lavori);
     setEsito(`La casa con il pacchetto ${p.nome}`);
-    reagisci();
+    faiAnnuire();
   }
 
   function cambia(id: LavoroId) {
     setEsito(`${attivi.includes(id) ? "Tolto" : "Aggiunto"}: ${LAVORI[id]}`);
     setAttivi((a) => (a.includes(id) ? a.filter((x) => x !== id) : [...a, id]));
-    reagisci();
+    faiAnnuire();
   }
 
   const accesi = pacchetto.lavori.filter((id) => attivi.includes(id));
@@ -43,6 +33,7 @@ export default function Configuratore() {
 
   return (
     <div className="st-conf">
+      <Posatoio className="st-p-pacchetto" posa="indica" guarda="sx" tono="magenta" />
       <fieldset className="st-pacchetti">
         <legend className="sr-only">Scegli un pacchetto</legend>
         {PACCHETTI.map((p) => (
@@ -67,9 +58,7 @@ export default function Configuratore() {
       <div className="st-conf-corpo">
         <div className="st-conf-casa">
           <Casa attivi={accesi} descrizione={descrizione} />
-          <div className="st-conf-uccello">
-            <Cacatua posa={annuisce ? "annuisce" : "fermo"} guarda="dx" />
-          </div>
+          <Posatoio className="st-p-casa" guarda="dx" tono="magenta" davanti />
           <p className="st-conf-esito" role="status">
             {esito || `La casa con il pacchetto ${pacchetto.nome}`}
           </p>
