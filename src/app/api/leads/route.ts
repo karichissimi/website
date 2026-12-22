@@ -122,7 +122,7 @@ export async function POST(request: Request) {
       : "";
 
     try {
-      await Promise.all([
+      const results = await Promise.all([
         resend.emails.send({
           from: "Karica <noreply@mail.karica.it>",
           replyTo: email,
@@ -160,6 +160,13 @@ export async function POST(request: Request) {
           html: confirmationEmail(name || "", leadSource),
         }),
       ]);
+      // Resend returns failures as { error } instead of throwing. The lead is
+      // already saved, so log them (no personal data) and still answer success.
+      results.forEach(({ error }, i) => {
+        if (error) {
+          console.error("Email not sent:", i === 0 ? "notification" : "confirmation", error.name, error.statusCode);
+        }
+      });
     } catch (emailError) {
       console.error("Email error:", emailError);
     }
